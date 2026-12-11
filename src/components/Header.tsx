@@ -10,6 +10,7 @@ const whatsappBookingUrl =
 const navItems = [
   { label: "Home", href: "/" },
   { label: "HYROX", href: "/hyrox" },
+  { label: "Programmi online", href: "/programmi" },
   { label: "Sala Pesi", href: "/#sala-pesi" },
   { label: "Combat", href: "/combat" },
   { label: "Wellness", href: "/wellness" },
@@ -47,11 +48,17 @@ export function Header() {
         </Link>
 
         <div className="hidden items-center gap-5 lg:flex xl:gap-8">
-          {navItems.map((item) => (
-            <Link key={item.label} href={item.href} className={`text-[0.68rem] font-bold uppercase tracking-[0.22em] transition duration-300 hover:text-revolution-red ${pathname === item.href ? "text-revolution-red" : "text-zinc-100"}`}>
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            item.href === "/programmi" ? (
+              <a key={item.label} href={item.href} className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-revolution-red transition duration-300 hover:text-white">
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.label} href={item.href} className={`text-[0.68rem] font-bold uppercase tracking-[0.22em] transition duration-300 hover:text-revolution-red ${pathname === item.href ? "text-revolution-red" : "text-zinc-100"}`}>
+                {item.label}
+              </Link>
+            ),
+          )}
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -73,7 +80,11 @@ export function Header() {
 
       <div id="mobile-navigation" className={`lg:hidden ${isMenuOpen ? "block" : "hidden"}`}>
         <div className="mx-5 mb-5 rounded-[1.5rem] border border-white/10 bg-black/95 p-4 shadow-2xl">
-          {navItems.map((item) => (
+          {navItems.map((item) => item.href === "/programmi" ? (
+            <a key={item.label} href={item.href} className="block rounded-2xl px-4 py-3 text-sm font-black uppercase tracking-[0.22em] text-revolution-red transition hover:bg-white/10">
+              {item.label}
+            </a>
+          ) : (
             <Link
               key={item.label}
               href={item.href}

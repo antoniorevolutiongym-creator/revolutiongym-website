@@ -83,6 +83,7 @@ export default function HyroxPage() {
             </h1>
             <p className="mt-8 max-w-3xl text-xl font-semibold leading-9 text-zinc-100 sm:text-2xl">Un club premium per allenare corsa, stazioni e mentalità race-day con metodo, intensità e coaching tecnico.</p>
             <a href={whatsappTrialUrl} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex rounded-full bg-revolution-red px-8 py-5 text-sm font-black uppercase tracking-[0.25em] text-white shadow-glow transition duration-500 hover:-translate-y-1 hover:bg-white hover:text-black">Prenota una prova</a>
+            <a href="/programmi" className="mt-4 ml-0 inline-flex rounded-full border border-white/30 bg-black/40 px-8 py-5 text-sm font-black uppercase tracking-[0.25em] text-white transition duration-500 hover:-translate-y-1 hover:border-revolution-red sm:ml-4">Programmi online</a>
           </div>
         </div>
       </section>
@@ -106,6 +107,30 @@ export default function HyroxPage() {
       </section>
 
       <section id="hyrox-classes" className="relative isolate overflow-hidden bg-[#030303] py-28 sm:py-36" aria-labelledby="classes-title"><div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_16%_20%,rgba(215,38,38,0.30),transparent_30rem)]" /><div className="mx-auto max-w-7xl px-6 lg:px-8"><h2 id="classes-title" className="scroll-reveal font-display text-5xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-7xl">Classi HYROX</h2><div className="mt-14 grid gap-6 lg:grid-cols-3">{classTracks.map((track, index) => <article key={track.title} className="hyrox-media scroll-reveal rounded-[2.5rem] border border-white/10 bg-white/[0.045] p-8 shadow-2xl shadow-black/50" style={{ "--reveal-delay": `${index * 110}ms` } as CSSProperties}><p className="text-xs font-black uppercase tracking-[0.38em] text-revolution-red">{track.eyebrow}</p><h3 className="mt-6 font-display text-4xl font-black uppercase leading-none tracking-[-0.04em]">{track.title}</h3><p className="mt-6 text-lg leading-8 text-zinc-300">{track.text}</p><div className="mt-8 grid gap-3">{track.points.map((point) => <p key={point} className="rounded-full border border-white/10 bg-black/45 px-5 py-3 text-sm font-black uppercase tracking-[0.16em]"><span className="text-revolution-red">✓</span> {point}</p>)}</div></article>)}</div></div></section>
+
+
+      <section id="programmi-online" className="relative isolate overflow-hidden bg-black py-28 sm:py-36" aria-labelledby="programmi-title">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_20%,rgba(215,38,38,0.30),transparent_30rem)]" />
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
+          <div className="scroll-reveal">
+            <p className="text-sm font-black uppercase tracking-[0.45em] text-revolution-red">Programmi Hyrox online</p>
+            <h2 id="programmi-title" className="mt-5 font-display text-5xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-7xl">Allenati come chi gareggia, ovunque tu sia.</h2>
+            <p className="mt-7 max-w-2xl text-xl leading-9 text-zinc-300">Programmi in PDF scritti da Antonio Costagliola, coach e atleta Hyrox: dalla prima gara al podio di categoria. Fai il test del livello e ricevi il programma giusto per te.</p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a href="/programmi#test" className="rounded-full bg-revolution-red px-8 py-5 text-sm font-black uppercase tracking-[0.25em] text-white shadow-glow transition duration-500 hover:-translate-y-1 hover:bg-white hover:text-black">Fai il test del livello</a>
+              <a href="/programmi#programmi" className="rounded-full border border-white/25 px-8 py-5 text-sm font-black uppercase tracking-[0.25em] text-white transition duration-500 hover:-translate-y-1 hover:border-revolution-red">Vedi i programmi</a>
+            </div>
+          </div>
+          <div className="scroll-reveal grid gap-3" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
+            {[["Entry", "8 settimane · 29 €"], ["Start", "12 settimane · 39 €"], ["Performance", "12 settimane · 59 €"], ["Competitivo", "14 settimane · 79 €"], ["Race Ready", "8 settimane · 39 €"], ["Strength", "10 settimane · 49 €"]].map(([nome, info]) => (
+              <a key={nome} href="/programmi#programmi" className="flex items-center justify-between rounded-[1.5rem] border border-white/10 bg-white/[0.045] px-6 py-4 transition hover:border-revolution-red/70">
+                <span className="font-display text-2xl font-black uppercase">Hyrox {nome}</span>
+                <span className="text-sm font-bold text-zinc-400">{info}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section id="timetable" className="bg-white py-28 text-revolution-black sm:py-36" aria-labelledby="timetable-title"><div className="mx-auto max-w-7xl px-6 lg:px-8"><p className="text-sm font-black uppercase tracking-[0.45em] text-revolution-red">Weekly timetable</p><h2 id="timetable-title" className="mt-5 font-display text-5xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-7xl">Orario settimanale.</h2><div className="mt-12 grid gap-4 md:grid-cols-2">{[{ label: "Mattina", days: "Lunedì · Mercoledì · Venerdì", time: "07:00 – 08:00" }, { label: "Sera", days: "Lunedì · Mercoledì · Venerdì", time: "19:00 – 20:00" }].map((slot) => <div key={slot.label} className="rounded-[2rem] border border-black/10 bg-zinc-100 p-8"><p className="text-xs font-black uppercase tracking-[0.28em] text-revolution-red">{slot.label}</p><h3 className="mt-4 text-2xl font-black uppercase">{slot.days}</h3><p className="mt-3 text-2xl font-black text-revolution-black">{slot.time}</p><p className="mt-2 text-zinc-600">Coach: Antonio Costagliola</p></div>)}</div></div></section>
 
