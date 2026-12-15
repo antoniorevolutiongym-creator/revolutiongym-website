@@ -40,11 +40,16 @@ export function Header() {
           : "border-b border-white/0 bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8" aria-label="Navigazione principale">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8" aria-label="Navigazione principale">
         <Link href="/" className="group flex items-center" aria-label="Revolution Gym home">
-          <span className="font-display text-xl font-black uppercase tracking-[0.12em] text-white transition duration-500 group-hover:scale-105 sm:text-2xl">
-            <span className="text-revolution-red">REVOLUTION</span> GYM
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/revolution-gym-logo-header.svg"
+            alt="R•Evolution Gym"
+            width={1600}
+            height={690}
+            className="h-14 w-auto shrink-0 transition duration-500 group-hover:scale-105 xl:h-16"
+          />
         </Link>
 
         <div className="hidden items-center gap-5 lg:flex xl:gap-8">
